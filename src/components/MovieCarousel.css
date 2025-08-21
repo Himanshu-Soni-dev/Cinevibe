@@ -1,0 +1,70 @@
+/* src\components\MovieCarousel.css */
+
+.carousel-section {
+  margin-bottom: 50px;
+  padding: 0 10px;
+}
+
+.carousel-title {
+  color: white;
+  font-size: 22px;
+  margin: 20px 0 10px 0;
+  text-align: center; /* ✅ Center the heading */
+}
+
+
+.carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.scroll-btn {
+  position: absolute;
+  top: 35%;
+  z-index: 2;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-size: 24px;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.scroll-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.scroll-btn.left {
+  left: 10px;   /* ✅ Ab arrow clearly dikhayega */
+}
+
+.scroll-btn.right {
+  right: 60px;
+}
+
+.carousel-container {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  gap: 16px;
+  box-sizing: border-box;
+  max-width: 100vw;
+}
+.carousel-container::-webkit-scrollbar {
+  display: none;
+}
+
+.movie-wrapper {
+  scroll-snap-align: start;
+}
+/* ✅ Hide arrows on mobile */
+@media (max-width: 600px) {
+  .scroll-btn {
+    display: none;
+  }
+}
